@@ -26,7 +26,7 @@ export function createSquareHandler({ notificationUrl, secret, merchantId, fetch
     const refunded = p.refunded_money?.amount ?? 0;
     if (p.amount_money?.currency !== 'USD' || (p.refunded_money && p.refunded_money.currency !== 'USD') || !Number.isSafeInteger(gross) || !Number.isSafeInteger(refunded) || refunded < 0 || gross < refunded) return { status: 422 };
     // Adapter must atomically deduplicate event IDs, upsert payment and reconcile.
-    await recordVerifiedPayment({ eventId: event.event_id, engagementId: mapping.engagementId, paymentId: id, netCents: gross-refunded, currency: 'USD' });
+    await recordVerifiedPayment({ eventId: event.event_id, engagementId: mapping.engagementId, paymentId: id, orderId: p.order_id, locationId: p.location_id, netCents: gross-refunded, currency: 'USD' });
     return { status: 200 };
   };
 }
