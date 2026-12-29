@@ -1,0 +1,3 @@
+export function active(x,now=Date.now()){return !!x&&x.status==='paid'&&(!x.expiresAt||Date.parse(x.expiresAt)>now)}
+export function permissions(user,now=Date.now()){const grants=user?.grants||[];const valid=grants.filter(x=>active(x,now));return {community:valid.some(x=>['membership','engagement'].includes(x.kind)),workspaces:valid.filter(x=>['consultation','engagement'].includes(x.kind)).map(x=>x.workspaceId)}}
+export function allowed(user,resource,now=Date.now()){const p=permissions(user,now);return resource.kind==='public'||(resource.kind==='community'&&p.community)||(resource.kind==='workspace'&&p.workspaces.includes(resource.id)&&resource.ownerId===user?.id)}
