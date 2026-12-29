@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/square-webhook",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/api/email-jobs",
+      "destination": "/api/index"
+    }
+  ]
+}
